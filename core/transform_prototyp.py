@@ -787,7 +787,8 @@ class KconfigTransformer:
                 mc_lines_counter += 1
             for dep_line in depends_from_def:
                 raw = dep_line.raw_text.strip()
-                new_line = f"{' ' * (line.indent)}{raw}"
+                indent = mc_block[0].indent + 2
+                new_line = f"{' ' * indent}{raw}"
                 #print(f"        new line: {new_line}")
                 #print(line.indent)
                 result.append(KconfigLine(new_line, dep_line.line_number))
