@@ -401,6 +401,7 @@ class KconfigTransformer:
                     line = choice_prompts[def_idx-1]                    
                     line_text = line.content.get('prompt_text')
                     add = None
+                    
                     if collect_additional: 
                         #add = collect_additional[0]
                         add = ' && '.join(collect_additional)
@@ -412,8 +413,10 @@ class KconfigTransformer:
                             new_prompt_line_text = f'{indent_str}prompt "{line_text}" if {add}'
                         else: 
                             new_prompt_line_text = f'{indent_str}prompt "{line_text}" if {add}'
+
                         new_prompt_line=KconfigLine(new_prompt_line_text, line.line_number)
                         result.append(new_prompt_line)
+
                         self.stats.file_added_bc_named_choice += 1
                         print(f"    Added new_prompt: {new_prompt_line_text.strip()}")
                     else:
@@ -611,7 +614,7 @@ class KconfigTransformer:
 
                 # Start of a config block
                 # skip menuconfig
-                if line_item.line_type in ('config'):
+                if line_item.line_type == 'config':
                     sym_name = line_item.content.get('symbol')
                     if sym_name:
                         existing_configs.add(sym_name)  # list of existing 
